@@ -1,0 +1,226 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg:       #0d0814;
+    --panel:    #1a1124;
+    --border:   #3d2850;
+    --accent:   #ff8c1a;
+    --accent-hi: #ffaa44;
+    --text:     #f6ecff;
+    --muted:    #c7b9d8;
+    --glow:     rgba(255, 140, 26, 0.35);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+}
+
+/* ── Hero ── */
+
+.site {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.6s ease both;
+}
+
+.hero__title {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-shadow: 0 0 40px var(--glow);
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+}
+
+.hero__tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+
+/* ── Cards grid ── */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+}
+
+.card:nth-child(2) { animation-delay: 0.1s; }
+
+.card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 40px var(--glow);
+}
+
+.card__body {
+    padding: 1.75rem 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.card__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.card__desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+/* ── Play button ── */
+
+.card__play {
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0.6rem 1.6rem;
+    background: linear-gradient(180deg, #ff9f2e, #ff7b00);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    align-self: flex-start;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.card__play:hover {
+    filter: brightness(1.15);
+    transform: scale(1.04);
+}
+
+/* ── Doc links ── */
+
+.card__docs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.card__docs-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 0.1rem;
+}
+
+.card__docs a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.card__docs a:hover {
+    color: var(--accent-hi);
+    border-bottom-color: var(--accent-hi);
+}
+
+/* ── Screen flash ── */
+
+#flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.04s ease;
+}
+
+#flash.flash-on {
+    opacity: 1;
+    transition: none;
+}
+
+/* ── Particle canvas ── */
+
+#bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.site {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Card tilt transition (reset only) ── */
+
+.card {
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* ── Glitch ── */
+
+.hero__title.glitch-a,
+.hero__title.glitch-b {
+    position: relative;
+}
+
+.hero__title.glitch-a {
+    animation: glitch-a 0.06s steps(1) forwards;
+}
+
+.hero__title.glitch-b {
+    animation: glitch-b 0.06s steps(1) forwards;
+}
+
+@keyframes glitch-a {
+    0%   { text-shadow: -3px 0 #ff2200, 3px 0 #0088ff, 0 0 40px var(--glow); clip-path: inset(10% 0 60% 0); transform: skewX(-4deg); }
+    50%  { text-shadow:  3px 0 #ff2200,-3px 0 #0088ff, 0 0 40px var(--glow); clip-path: inset(50% 0 10% 0); transform: skewX( 2deg); }
+    100% { text-shadow: 0 0 40px var(--glow); clip-path: none; transform: none; }
+}
+
+@keyframes glitch-b {
+    0%   { text-shadow: 4px 0 #7722aa, -4px 0 #ff8c1a, 0 0 40px var(--glow); clip-path: inset(30% 0 40% 0); transform: skewX(3deg) translateX(3px); }
+    50%  { text-shadow: -2px 0 #7722aa, 2px 0 #ff8c1a, 0 0 40px var(--glow); clip-path: inset(60% 0 5% 0);  transform: skewX(-2deg) translateX(-2px); }
+    100% { text-shadow: 0 0 40px var(--glow); clip-path: none; transform: none; }
+}
+
+/* ── Animation ── */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
